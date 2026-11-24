@@ -231,7 +231,7 @@
     .scale strong { display: block; margin-bottom: 5px; color: var(--accent-deep); font-size: 14px; letter-spacing: .08em; }
     .scale p { margin: 0; font-size: 15.5px; }
 
-    /* 收获、场地价值 */
+    /* 收获与价值 */
     .takeaway-grid { display: grid; gap: 12px; margin: 26px 0 28px; }
     .takeaway {
       display: grid;
@@ -248,6 +248,33 @@
     .value-list { list-style: none; padding: 0; margin: 24px 0 26px; }
     .value-list li { position: relative; padding: 11px 0 11px 24px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); }
     .value-list li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    /* 传播与记录 */
+    .record-grid { display: grid; gap: 14px; margin-top: 26px; }
+    .record-card {
+      padding: 21px 22px 23px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .record-card h3 { margin: 0 0 8px; font-size: 19px; }
+    .record-card p { margin: 0; font-size: 15.5px; }
+    .record-note { margin-top: 20px; color: var(--ink-3); font-size: 14px; }
+    .article-links { display: grid; gap: 8px; margin-top: 18px; }
+    .article-links a {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .article-links a:hover, .article-links a:focus-visible { background: var(--accent-tint); }
+    .record-forms { margin: 14px 0 0; padding-left: 1.3em; color: var(--ink-2); font-size: 15.5px; }
+    .record-forms li + li { margin-top: 5px; }
 
     /* 首期示范 */
     .schedule { display: grid; gap: 0; margin-top: 28px; }
@@ -288,6 +315,7 @@
         <a href="#who">参与者</a>
         <a href="#how">形式</a>
         <a href="#takeaway">收获</a>
+        <a href="#record">记录</a>
         <a href="#first">活动入口</a>
       </div>
     </div>
@@ -387,9 +415,39 @@
       </div>
     </section>
 
+    <section id="record" class="section section--soft">
+      <div class="wrap">
+        <p class="section-kicker">六 · 传播与记录</p>
+        <h2>一次交流，也可以有更多被看见的方式</h2>
+        <p>“有光清谈”从有光读书会迭代而来。过去的读书会里，参与者在讨论后写下的一两百字心得，曾被主理人整理成公众号文章，留下了许多来自真实参与者的不同理解。</p>
+        <div class="record-grid">
+          <article class="record-card">
+            <h3>从过去的文章回看</h3>
+            <p>看看有光读书会留下的文章，也看看一次讨论如何在会后继续生长：</p>
+            <div class="article-links" aria-label="有光读书会往期文章">
+              <a href="https://mp.weixin.qq.com/s/taC2NC-6bfoQsjRMkN1lRg" target="_blank" rel="noopener noreferrer"><span>第11期｜《未来简史》：人文主义分裂</span><span>阅读 ↗</span></a>
+              <a href="https://mp.weixin.qq.com/s/9nMckPLBRXnLNWWE_zFXhQ" target="_blank" rel="noopener noreferrer"><span>第3期｜《未来简史》：意义的网</span><span>阅读 ↗</span></a>
+              <a href="https://mp.weixin.qq.com/s/vlpbdgfXFpxNS-PiGOrrww" target="_blank" rel="noopener noreferrer"><span>第15期｜《你的第一本哲学书》：词语的意义</span><span>阅读 ↗</span></a>
+              <a href="https://mp.weixin.qq.com/s/JtoJ_rZNIcIPbve81viVHg" target="_blank" rel="noopener noreferrer"><span>第22期｜《共同的底线》：自由、乌托邦与强制</span><span>阅读 ↗</span></a>
+            </div>
+          </article>
+          <article class="record-card">
+            <h3>为新的交流留下记录</h3>
+            <p>经参与者明确同意，一次清谈可以用不同方式延续，让更多人看见其中的思考与交流：</p>
+            <ul class="record-forms">
+              <li><strong>文字：</strong>参与者心得、对话整理或观点文章；</li>
+              <li><strong>声音：</strong>对话片段或音频分享；</li>
+              <li><strong>影像：</strong>现场记录或短视频。</li>
+            </ul>
+          </article>
+        </div>
+        <p class="record-note">是否被记录、以什么形式公开、公开到什么程度，都由参与者自行决定。传播不是参加项目的义务，也不要求每个人经营自媒体或打造个人 IP；它只是为愿意分享的人，多提供一种让观点被看见、让真实连接继续发生的方式。</p>
+      </div>
+    </section>
+
     <section class="section section--soft">
       <div class="wrap">
-        <p class="section-kicker">六 · 结语</p>
+        <p class="section-kicker">七 · 结语</p>
         <h2>让有内容的交流真正发生</h2>
         <p>“有光清谈”希望让一群还愿意认真面对生活、也愿意继续扩展思维的人，在一次次对话中把正在经历的事情看清楚一些。</p>
         <ul class="value-list">
@@ -404,7 +462,7 @@
 
     <section id="first" class="section">
       <div class="wrap">
-        <p class="section-kicker">六 · 交流方式</p>
+        <p class="section-kicker">八 · 交流方式</p>
         <h2>每次根据内容决定怎么谈</h2>
         <p>有光清谈不预先设计一套复杂的栏目命名。每次活动根据当期入口单独设计，参与者会在通知中知道本次从什么开始，以及需要提前准备什么。</p>
         <div class="schedule">
