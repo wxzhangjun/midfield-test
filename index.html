@@ -139,6 +139,21 @@
     }
     .hero-meta span { padding-right: 18px; border-right: 1px solid rgba(248,245,238,.2); }
     .hero-meta span:last-child { padding-right: 0; border-right: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid rgba(248,245,238,.38);
+      border-radius: 999px;
+      color: var(--on-dark);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .hero-action--primary { border-color: #d3a85b; background: #d3a85b; color: #252824; }
+    .hero-action:hover, .hero-action:focus-visible { border-color: #f0d18f; background: rgba(248,245,238,.12); }
+    .hero-action--primary:hover, .hero-action--primary:focus-visible { background: #e1bb73; }
 
     /* 通用内容区 */
     .section { padding: 76px 0; }
@@ -276,14 +291,54 @@
     .record-forms { margin: 14px 0 0; padding-left: 1.3em; color: var(--ink-2); font-size: 15.5px; }
     .record-forms li + li { margin-top: 5px; }
 
-    /* 首期示范 */
-    .schedule { display: grid; gap: 0; margin-top: 28px; }
-    .schedule-item { position: relative; padding: 0 0 30px 42px; border-left: 1px solid var(--line); }
-    .schedule-item:last-child { padding-bottom: 0; border-left-color: transparent; }
-    .schedule-item::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .schedule-item h3 { margin: 0 0 8px; font-size: 19px; }
-    .schedule-item p { margin-bottom: 12px; font-size: 15.5px; }
-    .schedule-item p:last-child { margin-bottom: 0; }
+    /* 三种展开方式 */
+    .process-grid { display: grid; gap: 14px; margin-top: 28px; }
+    .process-card {
+      padding: 22px 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .process-card .num { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+    .process-card h3 { margin: 5px 0 8px; font-size: 20px; }
+    .process-intro { margin-bottom: 16px; font-size: 15px; }
+    .process-steps { list-style: none; padding: 0; margin: 0; counter-reset: process-step; }
+    .process-steps li {
+      position: relative;
+      padding: 9px 0 9px 29px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+    .process-steps li::before {
+      counter-increment: process-step;
+      content: counter(process-step);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--accent-tint);
+      color: var(--accent-deep);
+      font-size: 12px;
+      line-height: 19px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .process-steps strong { color: var(--ink); }
+    .theme-panel {
+      padding: 26px 24px 28px;
+      border: 1px solid #e5d6ba;
+      border-radius: 14px;
+      background: #faf6ed;
+    }
+    .theme-label { margin: 0 0 8px; color: var(--accent-deep); font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+    .theme-panel h3 { margin: 0 0 10px; color: var(--ink); font-size: 24px; }
+    .theme-panel p { margin-bottom: 12px; font-size: 15.5px; }
+    .theme-meta { display: grid; gap: 8px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #eadfcf; }
+    .theme-meta div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; color: var(--ink-2); font-size: 14px; }
+    .theme-meta strong { color: var(--accent-deep); }
 
     footer { padding: 34px 0 54px; color: var(--ink-3); font-size: 13px; text-align: center; }
 
@@ -292,6 +347,8 @@
       .section { padding: 104px 0; }
       .format-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
       .format-card { padding: 26px 24px 28px; }
+      .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+      .process-card { padding: 24px 20px; }
       .takeaway-grid { grid-template-columns: repeat(3, 1fr); }
       .takeaway { display: block; padding: 24px; }
       .takeaway .num { margin-bottom: 22px; }
@@ -301,7 +358,7 @@
       .nav { display: none; }
       .hero { min-height: auto; padding: 70px 0; }
       .section { padding: 44px 0; break-inside: avoid; }
-      .format-grid, .takeaway-grid { grid-template-columns: repeat(3, 1fr); }
+      .format-grid, .process-grid, .takeaway-grid { grid-template-columns: repeat(3, 1fr); }
       a { text-decoration: none; }
     }
   </style>
@@ -316,7 +373,8 @@
         <a href="#how">形式</a>
         <a href="#takeaway">收获</a>
         <a href="#record">记录</a>
-        <a href="#first">活动入口</a>
+        <a href="#process">怎么展开</a>
+        <a href="#theme">本期主题</a>
       </div>
     </div>
   </nav>
@@ -327,6 +385,10 @@
       <h1>有光清谈</h1>
       <div class="hero-rule"></div>
       <p class="hero-lede">带着一个真实问题来，<br>借一份共同材料，<br>和一群愿意思考的人交换经验、观点和判断。</p>
+      <div class="hero-actions">
+        <a class="hero-action hero-action--primary" href="#theme">查看本期主题 ↓</a>
+        <a class="hero-action" href="#process">了解怎么展开</a>
+      </div>
       <div class="hero-meta">
         <span>主理人：俊哥</span>
       </div>
@@ -460,30 +522,72 @@
       </div>
     </section>
 
-    <section id="first" class="section">
+    <section id="process" class="section">
       <div class="wrap">
-        <p class="section-kicker">八 · 交流方式</p>
-        <h2>每次根据内容决定怎么谈</h2>
-        <p>有光清谈不预先设计一套复杂的栏目命名。每次活动根据当期入口单独设计，参与者会在通知中知道本次从什么开始，以及需要提前准备什么。</p>
-        <div class="schedule">
-          <article class="schedule-item">
-            <h3>读书会式共读</h3>
-            <p>从一本书的关键章节、段落或观点开始，不追求机械读完，而是讨论它与我们有什么关系。</p>
+        <p class="section-kicker">八 · 三种展开方式</p>
+        <h2>从入口开始，把事情谈清楚</h2>
+        <p>参与者提前了解本期采用哪一种形式，以及现场大致如何展开。每次活动会根据具体内容调整，不必完全照着固定步骤进行。</p>
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="num">01</div>
+            <h3>一本书，怎么共读？</h3>
+            <p class="process-intro">围绕共同材料理解观点，再把它带回现实。</p>
+            <ol class="process-steps">
+              <li><strong>会前准备</strong>：告知书目、阅读范围和讨论问题。</li>
+              <li><strong>分享理解</strong>：说说各自的理解、疑问或触动。</li>
+              <li><strong>回到书中</strong>：梳理核心观点及其成立的前提。</li>
+              <li><strong>联系现实</strong>：讨论观点的启发、适用之处和局限。</li>
+              <li><strong>分享收获</strong>：说说新的理解和想继续思考的问题。</li>
+            </ol>
           </article>
-          <article class="schedule-item">
-            <h3>事件与主题畅聊</h3>
-            <p>从一个事件、人物或现实现象开始，把事实、位置、判断和自身经验放到一起讨论。</p>
+          <article class="process-card">
+            <div class="num">02</div>
+            <h3>一个事件，怎么拆解？</h3>
+            <p class="process-intro">从正在发生的事情开始，厘清事实，打开角度。</p>
+            <ol class="process-steps">
+              <li><strong>会前准备</strong>：告知事件、相关材料和关注的问题。</li>
+              <li><strong>梳理事实</strong>：厘清事情的经过、人物和基本背景。</li>
+              <li><strong>解析脉络</strong>：看看背后的关系、处境和影响因素。</li>
+              <li><strong>打开角度</strong>：理解不同位置和立场的判断与选择。</li>
+              <li><strong>分享收获</strong>：说说新的认识，以及它与自身的关系。</li>
+            </ol>
           </article>
-          <article class="schedule-item">
-            <h3>私董会式问题讨论</h3>
-            <p>由一位参与者带来一个真实问题，其他人先澄清，再提供经验和不同视角，帮助他把问题看得更清楚。</p>
+          <article class="process-card">
+            <div class="num">03</div>
+            <h3>一个问题，怎么剖析？</h3>
+            <p class="process-intro">从真实处境开始，把问题说清楚，把可能性谈开。</p>
+            <ol class="process-steps">
+              <li><strong>会前准备</strong>：告知本期问题和基本背景。</li>
+              <li><strong>说明问题</strong>：介绍事情经过、当前处境和真正困惑。</li>
+              <li><strong>提问澄清</strong>：通过提问把问题说得具体、清楚。</li>
+              <li><strong>展开对话</strong>：讨论不同可能性及其边界。</li>
+              <li><strong>分享收获</strong>：说说重新看见了什么，以及下一步。</li>
+            </ol>
           </article>
         </div>
-        <p class="note" style="margin-top: 30px;">这三种方式不是固定栏目，也可以彼此组合。形式会变化，本质不变：围绕材料、事件或问题展开深度对话。</p>
+        <p class="note" style="margin-top: 30px;">三种形式可以单独使用，也可以彼此组合。形式会变化，本质不变：围绕材料、事件或问题展开深度对话。</p>
+      </div>
+    </section>
+
+    <section id="theme" class="section section--soft">
+      <div class="wrap">
+        <p class="section-kicker">九 · 本期主题</p>
+        <h2>这一期，我们从哪里开始</h2>
+        <!-- 每期活动只需更新下面这张卡片的内容。 -->
+        <div class="theme-panel">
+          <p class="theme-label">本期入口｜待更新</p>
+          <h3>本期主题即将公布</h3>
+          <p>这里会补充本期要共读的书、要拆解的事件，或要一起剖析的问题。</p>
+          <div class="theme-meta">
+            <div><strong>具体内容</strong><span>待更新</span></div>
+            <div><strong>会前准备</strong><span>待更新</span></div>
+            <div><strong>参与信息</strong><span>待更新</span></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>有光清谈｜项目说明 · v0.1 · 2026年11月</footer>
+  <footer>有光清谈｜项目说明 · v0.2 · 2026年12月</footer>
 </body>
 </html>
